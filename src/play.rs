@@ -103,14 +103,13 @@ pub struct Play
     pub m_volume: f32,
     pub m_pitch: f32,
     pub m_looping: bool,
-    // a priority voice is only taken over by another voice once every other slot is busy
+    // never evicted by another voice
     pub m_priority: bool,
-    // positioned voices pan around the listener and fade with distance
     pub m_position: Option<[f32; 3]>,
     pub m_attenuation: Attenuation,
     pub m_fadeIn: Duration,
     pub m_startAt: f32,
-    // reuse the slot of this voice when no other voice took it since
+    // reuses this slot unless another voice took it
     pub m_replace: Option<Voice>,
 }
 

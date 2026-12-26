@@ -49,7 +49,6 @@ struct Named
 {
     m_play: Play,
     m_data: Data,
-    // the channel this name last played on which a new source of the same name takes over
     m_voice: Option<Voice>,
 }
 
@@ -181,7 +180,7 @@ impl Worker
         }
     }
 
-    // paulscode keeps the value on the source so it holds for the next play too
+    // the value holds for the next play too
     fn update(&mut self, name: &str, change: impl Fn(&mut Play))
     {
         let voice: Option<Voice> = self.attached(name);

@@ -61,7 +61,6 @@ impl Ramp
 
     pub fn settled(&self) -> bool { self.m_value == self.m_target }
 
-    // returns the value at the start and the end of the block
     pub fn advance(&mut self, frames: usize) -> [f32; 2]
     {
         let start: f32 = self.m_value;

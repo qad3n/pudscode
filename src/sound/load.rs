@@ -20,7 +20,6 @@ pub enum LoadError
 
 pub fn sound(url: &str, identifier: &str) -> Result<Sound, LoadError> { Ok(Sound::load(&source(url, identifier)?)?) }
 
-// reads the whole file like paulscode and runs the codec stream filter over it
 pub fn source(url: &str, identifier: &str) -> Result<Source, LoadError>
 {
     let codecClass: String =

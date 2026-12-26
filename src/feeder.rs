@@ -22,7 +22,6 @@ impl Feed
         Feed { m_voice: voice, m_source: source, m_looping: looping, m_decoder: decoder }
     }
 
-    // keeps chunks queued ahead of the mixer and returns false once the voice is gone or the source ran out
     fn feed(&mut self, mixer: &Mutex<Mixer>, chunk: usize, chunks: usize) -> bool
     {
         let Some(queued) = mixer::lock(mixer).streamQueued(self.m_voice)

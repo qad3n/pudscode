@@ -47,7 +47,7 @@ impl Live
     fn stop(self)
     {
         let Live { m_output, m_feeds, m_feeder } = self;
-        // the device stops pulling before the feeder goes away
+        // drop the device before the feeder
         drop(m_output);
         drop(m_feeds);
         match m_feeder.join()
@@ -66,7 +66,6 @@ pub struct Engine
 
 impl Engine
 {
-    // falls back to silent when no output device opens
     pub fn new(settings: Settings) -> Engine
     {
         let mixer: SharedMixer = Arc::new(Mutex::new(Mixer::new(settings)));
@@ -87,7 +86,6 @@ impl Engine
         self.mixer().start(&play, sound.format(), Samples::Static(sound.samples()), Pool::Normal)
     }
 
-    // decodes on the stream thread while playing so long music never sits in memory decoded
     pub fn stream(&self, source: &Source, play: Play) -> Result<Option<Voice>, DecodeError>
     {
         let Some(live) = self.m_live.as_ref()

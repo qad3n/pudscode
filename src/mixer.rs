@@ -107,7 +107,6 @@ impl Playback
         [gain * left, gain * right]
     }
 
-    // envelope is the fade and bus gain at the start and the end of the block
     fn mix(&mut self, out: &mut [f32], gains: [f32; 2], envelope: [f32; 2], outRate: u32) -> bool
     {
         let channels: usize = self.m_format.m_channels;
@@ -417,7 +416,7 @@ impl Mixer
         }
     }
 
-    // round robin over free slots then over slots without priority like paulscode getNextChannel
+    // round robin like paulscode getNextChannel
     fn allocate(&mut self, pool: Pool, replace: Option<Voice>) -> Option<usize>
     {
         let (first, count, cursor): (usize, usize, usize) = self.pool(pool);
