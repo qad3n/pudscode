@@ -47,7 +47,7 @@ impl Live
     fn stop(self)
     {
         let Live { m_output, m_feeds, m_feeder } = self;
-        // drop the device before the feeder
+        // drop device before feeder
         drop(m_output);
         drop(m_feeds);
         match m_feeder.join()

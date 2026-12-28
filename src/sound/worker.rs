@@ -180,7 +180,7 @@ impl Worker
         }
     }
 
-    // the value holds for the next play too
+    // value also hold for next play
     fn update(&mut self, name: &str, change: impl Fn(&mut Play))
     {
         let voice: Option<Voice> = self.attached(name);

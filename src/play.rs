@@ -109,7 +109,7 @@ pub struct Play
     pub m_attenuation: Attenuation,
     pub m_fadeIn: Duration,
     pub m_startAt: f32,
-    // reuses this slot unless another voice took it
+    // reuse slot unless another voice took it
     pub m_replace: Option<Voice>,
 }
 

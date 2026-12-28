@@ -11,7 +11,7 @@ use std::time::Duration;
 const ATTENUATION_NONE: i32 = 0;
 const ATTENUATION_LINEAR: i32 = 2;
 
-// limits of LibraryLWJGLOpenAL
+// LibraryLWJGLOpenAL limits
 fn settings() -> Settings
 {
     Settings {
@@ -96,7 +96,7 @@ impl Backend
         {
             log::error!("Sound thread panicked during cleanup");
         }
-        // last engine reference closes the device
+        // last engine reference close device
         drop(m_engine);
     }
 }
@@ -133,7 +133,7 @@ impl SoundSystem
 
     pub fn play(&self, sourcename: &str) { self.send(Command::Play(sourcename.to_owned())); }
 
-    // static sources play from their start
+    // static sources play from start
     pub fn playFrom(&self, sourcename: &str, seconds: f32)
     {
         self.send(Command::PlayFrom(sourcename.to_owned(), seconds));

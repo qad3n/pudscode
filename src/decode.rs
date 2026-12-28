@@ -157,7 +157,7 @@ impl Decoder
 
     pub fn format(&self) -> Format { self.m_format }
 
-    // vorbis lands on the page start
+    // vorbis land on page start
     pub fn seek(&mut self, seconds: f32) -> Result<(), DecodeError>
     {
         let frame: u64 = (f64::from(seconds.max(0.0)) * f64::from(self.m_format.m_rate)) as u64;
